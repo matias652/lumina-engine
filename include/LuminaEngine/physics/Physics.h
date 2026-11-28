@@ -1,11 +1,6 @@
 #pragma once
 
 #include <memory>
-#include <unordered_map>
-
-#ifdef BOX2D_AVAILABLE
-#include <box2d/box2d.h>
-#endif
 
 namespace Lumina {
 
@@ -32,11 +27,8 @@ public:
     void SetVelocity(int bodyId, float vx, float vy);
 
 private:
-#ifdef BOX2D_AVAILABLE
-    std::unique_ptr<b2World> m_world;
-    std::unordered_map<int, b2Body*> m_bodies;
-    int m_nextBodyId = 1;
-#endif
+    struct Impl;
+    std::unique_ptr<Impl> m_impl;
 };
 
 } // namespace Lumina
