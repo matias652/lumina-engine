@@ -1,7 +1,7 @@
 # Lumina Engine
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/lumina-engine/lumina-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/lumina-engine/lumina-engine/actions/workflows/ci.yml)
+[![CI](https://github.com/matias652/lumina-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/matias652/lumina-engine/actions/workflows/ci.yml)
 [![C++ Standard](https://img.shields.io/badge/C++-17-blue.svg)](https://en.cppreference.com/w/cpp/17)
 
 A C++ game engine built from scratch with SDL3, Box2D, and Lua scripting (sol2).
@@ -20,8 +20,6 @@ I'm passionate about building this engine using **Antigravity**, and I'd love to
 - 🎮 **SDL3**: High-performance windowing, rendering, and event system
 - 🎲 **Box2D**: 2D physics engine (optional)
 - 📜 **Lua/sol2**: Integrated scripting system
-- 🧩 **EnTT**: Fast and modern Entity Component System (ECS)
-- 📋 **JSON**: Serialization and configuration with nlohmann/json
 - 🚀 **Performance**: Optimized for high efficiency
 - 📦 **Framework**: Designed as a reusable library
 - 🔧 **CMake**: Modern and flexible build system
@@ -33,8 +31,6 @@ I'm passionate about building this engine using **Antigravity**, and I'd love to
 - **SDL3**: Low-level library for graphics and audio
 - **Lua**: Version 5.4+ (for scripting)
 - **Box2D**: 2D physics engine (optional)
-- **EnTT**: ECS framework (header-only)
-- **nlohmann/json**: JSON library (header-only)
 
 ### Installing Dependencies
 
@@ -53,7 +49,7 @@ sudo apt-get install libsdl3-dev liblua5.4-dev libbox2d-dev cmake
 sudo dnf install SDL3-devel lua-devel box2d-devel cmake
 ```
 
-**Note**: Most dependencies (sol2, EnTT, nlohmann/json) are automatically downloaded during compilation using CMake's FetchContent if they are not found on your system.
+SDL3, Lua, Box2D, and sol2 are resolved by CMake. Lua, Box2D, and sol2 can be fetched at pinned versions when needed.
 
 ## Compilation
 
@@ -124,8 +120,7 @@ int main() {
 
 ```lua
 -- script.lua
-local version = Lumina.getVersion()
-print("Engine version: " .. version)
+Lumina.Log.Info("Hello from Lumina")
 ```
 
 ## Project Structure
@@ -208,12 +203,11 @@ end
 
 The framework includes several performance optimizations:
 
-- Compilation with `-O3 -march=native` in Release mode
+- Release builds use the compiler's standard optimization settings
 - Use of forward declarations to reduce dependencies
 - Efficient memory management with smart pointers
 - Limited DeltaTime to avoid large jumps
-- VSync enabled for smooth rendering
-- No logging by default (zero overhead)
+- Logging is disabled until explicitly enabled
 
 ## Project Status
 
@@ -235,11 +229,11 @@ The framework includes several performance optimizations:
 
 ### Pending ⏳
 
-- ⏳ Audio system (WIP)
+- ⏳ Audio playback (API is currently a stub)
 - ⏳ Resource management system (for models/fonts)
 - ⏳ Scene system
-- ⏳ Entity Component System (EnTT integrated, but not fully exposed)
-- ⏳ Unit tests
+- ⏳ ECS integration (not currently exposed)
+- ⏳ Automated unit and integration tests
 - ⏳ Advanced shaders support
 
 ## 🚀 Roadmap: Next Update
