@@ -1,92 +1,48 @@
 # Scripting Guide
 
-Lumina Engine integrates Lua using the `sol2` library, allowing you to control aspects of the engine and implement game logic via scripts.
+Lumina Engine embeds Lua through sol2 when scripting support is available.
 
-## Loading a Script
+## Loading a script
 
-You can load a Lua script using the `LoadScript` method of the `Engine` class:
+The sandbox executable accepts a script path:
 
-```cpp
-Lumina::Engine engine;
-engine.Initialize("Scripting Example");
-engine.LoadScript("assets/scripts/main.lua");
-engine.Run();
+```bash
+./LuminaEngineExample path/to/main.lua
 ```
 
-## Lua API
+A project script can define these optional callbacks:
 
-All engine functions are available under the `Lumina` global table in Lua.
+- `OnUpdate(dt)`: called once per frame with delta time in seconds.
+- `OnRender()`: called after the engine clears the frame.
 
-### Lifecycle Functions
+## Input
 
-The engine looks for specific functions in your Lua script to call at specific times:
-
-- `OnUpdate(dt)`: Called every frame. `dt` is the delta time (time elapsed since last frame) in seconds.
-- `OnRender()`: Called every frame after the background is cleared, allowing you to draw custom graphics.
-
-### Logging
-
-Use the `Log` table to output messages to the console:
-
-```lua
-Lumina.Log.Info("This is an information message")
-Lumina.Log.Warning("This is a warning")
-Lumina.Log.Error("Something went wrong!")
-Lumina.Log.Debug("Debugging information")
-```
-
-### Input Handling
-
-The `Input` table provides functions to check for keyboard and mouse input.
-
-#### Keyboard
+Keyboard functions accept SDL scancode constants exposed under `Lumina.Key`.
 
 ```lua
 if Lumina.Input.GetKey(Lumina.Key.W) then
-    -- 'W' key is being held down
+    -- W is held
 end
 
 if Lumina.Input.GetKeyDown(Lumina.Key.Space) then
-    -- 'Space' was pressed this frame
+    -- Space was pressed this frame
 end
 ```
 
-#### Key Constants
-
-Common key codes are available in `Lumina.Key`:
-- `Space`, `Escape`, `Enter`
-- `W`, `A`, `S`, `D`
-- `Up`, `Down`, `Left`, `Right`
-
-#### Mouse
+Mouse button identifiers follow SDL's 1-based numbering: 1 = left, 2 = middle, 3 = right.
 
 ```lua
-if Lumina.Input.GetMouseButton(0) then
-    -- Left mouse button is down
+if Lumina.Input.GetMouseButton(1) then
+    -- Left mouse button is held
 end
 
 local x, y = Lumina.Input.GetMousePosition()
-Lumina.Log.Info("Mouse position: " .. x .. ", " .. y)
 ```
 
-### Engine Control
+## Logging and engine control
 
 ```lua
--- Get current window dimensions
+Lumina.Log.Info("Hello from Lua")
 local width, height = Lumina.GetWindowSize()
-
--- Request the engine to quit
 Lumina.Quit()
-```
-
-## Example Script
-
-```lua
-Lumina.Log.Info("Starting Lua script...")
-
-function OnUpdate(dt)
-    if Lumina.Input.GetKeyDown(Lumina.Key.Escape) then
-        Lumina.Quit()
-    end
-end
 ```

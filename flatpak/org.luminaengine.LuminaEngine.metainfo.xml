@@ -22,8 +22,8 @@
     </ul>
   </description>
   <launchable type="desktop-id">org.luminaengine.LuminaEngine.desktop</launchable>
-  <url type="homepage">https://github.com/lumina-engine/lumina-engine</url>
-  <url type="bugtracker">https://github.com/lumina-engine/lumina-engine/issues</url>
+  <url type="homepage">https://github.com/matias652/lumina-engine</url>
+  <url type="bugtracker">https://github.com/matias652/lumina-engine/issues</url>
   <content_rating type="oars-1.1" />
   <releases>
     <release version="1.0.0" date="2025-01-11" />
