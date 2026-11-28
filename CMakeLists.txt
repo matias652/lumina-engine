@@ -59,6 +59,7 @@ if(NOT LUA_FOUND)
     set(LUA_LIBRARIES lua_static)
     set(LUA_INCLUDE_DIR "${lua_src_SOURCE_DIR}")
     set(LUA_FOUND TRUE)
+    set(LUA_FETCHED TRUE)
 endif()
 
 if(LUMINA_USE_SYSTEM_BOX2D)
@@ -76,8 +77,15 @@ if(NOT TARGET box2d::box2d AND NOT TARGET box2d AND NOT (BOX2D_INCLUDE_DIR AND B
     FetchContent_MakeAvailable(box2d)
 endif()
 set(BOX2D_AVAILABLE FALSE)
-if(TARGET box2d::box2d OR TARGET box2d OR (BOX2D_INCLUDE_DIR AND BOX2D_LIBRARY))
+set(LUMINA_NEEDS_BOX2D_CONFIG FALSE)
+if(TARGET box2d AND NOT TARGET box2d::box2d)
+    add_library(box2d::box2d ALIAS box2d)
+endif()
+if(TARGET box2d::box2d OR (BOX2D_INCLUDE_DIR AND BOX2D_LIBRARY))
     set(BOX2D_AVAILABLE TRUE)
+endif()
+if(TARGET box2d::box2d)
+    set(LUMINA_NEEDS_BOX2D_CONFIG TRUE)
 endif()
 
 if(LUMINA_USE_SYSTEM_SOL2)
@@ -117,7 +125,9 @@ target_include_directories(LuminaEngine PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
 )
+set(LUMINA_NEEDS_SDL3_CONFIG FALSE)
 if(TARGET SDL3::SDL3)
+    set(LUMINA_NEEDS_SDL3_CONFIG TRUE)
     target_link_libraries(LuminaEngine PUBLIC SDL3::SDL3)
 elseif(TARGET PkgConfig::SDL3)
     # Export plain system library names instead of leaking a build-tree
@@ -139,12 +149,14 @@ if(LUA_FOUND)
 endif()
 if(BOX2D_AVAILABLE)
     if(TARGET box2d::box2d)
-        target_link_libraries(LuminaEngine PRIVATE box2d::box2d)
-    elseif(TARGET box2d)
-        target_link_libraries(LuminaEngine PRIVATE box2d)
+        target_link_libraries(LuminaEngine PRIVATE
+            $<BUILD_INTERFACE:box2d::box2d>
+            $<INSTALL_INTERFACE:box2d::box2d>)
     else()
         target_include_directories(LuminaEngine PRIVATE ${BOX2D_INCLUDE_DIR})
-        target_link_libraries(LuminaEngine PRIVATE ${BOX2D_LIBRARY})
+        target_link_libraries(LuminaEngine PRIVATE
+            $<BUILD_INTERFACE:${BOX2D_LIBRARY}>
+            $<INSTALL_INTERFACE:box2d>)
     endif()
     target_compile_definitions(LuminaEngine PRIVATE BOX2D_AVAILABLE)
 endif()
