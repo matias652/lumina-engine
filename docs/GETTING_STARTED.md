@@ -1,96 +1,59 @@
 # Getting Started with Lumina Engine
 
-Welcome to Lumina Engine! This guide will help you set up your first project using the engine.
+## Requirements
 
-## Prerequisites
+- A C++17 compiler
+- CMake 3.14 or newer
+- SDL3 (CMake can fetch the pinned preview when unavailable)
+- Lua 5.4 and sol2 for scripting (fetched automatically unless system Lua is found)
+- Box2D 2.4.1 is optional and fetched when unavailable
 
-Before you begin, ensure you have the following installed on your system:
-
-- A C++ compiler supporting C++17 (GCC 7+, Clang 5+, or MSVC 2017+)
-- CMake 3.14 or higher
-- SDL3
-- Lua 5.4 or higher
-- (Optional) Box2D
-
-## Building the Engine
-
-Clone the repository and build it using CMake:
+## Build from source
 
 ```bash
-git clone https://github.com/lumina-engine/lumina-engine.git
+git clone https://github.com/matias652/lumina-engine.git
 cd lumina-engine
-mkdir build
-cd build
-cmake ..
-make
-sudo make install
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
 ```
 
-## Creating Your First Project
-
-### 1. Project Structure
-
-Create a new directory for your project:
+Run the sandbox:
 
 ```bash
-mkdir MyLuminaGame
-cd MyLuminaGame
+./build/bin/LuminaEngineExample
 ```
 
-### 2. Create `main.cpp`
+Run a Lua project:
 
-Create a file named `main.cpp` with the following content:
+```bash
+./build/bin/LuminaEngineExample /absolute/or/relative/path/to/main.lua
+```
+
+## Install and consume
+
+```bash
+cmake --install build --prefix "$HOME/.local"
+```
+
+Then configure a consumer project with:
+
+```cmake
+find_package(LuminaEngine CONFIG REQUIRED)
+target_link_libraries(MyGame PRIVATE LuminaEngine::LuminaEngine)
+```
+
+The package exports the engine target and headers. Its runtime development dependencies (SDL3, and Lua/Box2D when enabled) must also be available to the consumer toolchain.
+
+## Minimal application
 
 ```cpp
 #include <LuminaEngine/LuminaEngine.h>
-#include <LuminaEngine/core/Engine.h>
-#include <iostream>
 
 int main() {
     Lumina::Engine engine;
-
-    if (!engine.Initialize("My First Lumina Game", 1280, 720)) {
-        std::cerr << "Failed to initialize Lumina Engine" << std::endl;
-        return -1;
-    }
-
-    std::cout << "Lumina Engine initialized successfully!" << std::endl;
-
+    if (!engine.Initialize("My Game", 1280, 720)) return 1;
     engine.Run();
     engine.Shutdown();
-
     return 0;
 }
 ```
-
-### 3. Create `CMakeLists.txt`
-
-Create a `CMakeLists.txt` to build your project:
-
-```cmake
-cmake_minimum_required(VERSION 3.14)
-project(MyLuminaGame)
-
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-find_package(LuminaEngine REQUIRED)
-
-add_executable(MyLuminaGame main.cpp)
-target_link_libraries(MyLuminaGame PRIVATE LuminaEngine::LuminaEngine)
-```
-
-### 4. Build and Run
-
-```bash
-mkdir build
-cd build
-cmake ..
-make
-./MyLuminaGame
-```
-
-## Next Steps
-
-- Check out the [Scripting Guide](SCRIPTING_GUIDE.md) to learn how to use Lua with Lumina Engine.
-- Explore the API Reference (coming soon) for more details on available classes and functions.
