@@ -8,6 +8,8 @@ Lumina Studio is the official Android IDE for **Lumina Engine**. Its scripting A
 
 Studio must only autocomplete and document symbols verified in the engine bindings and `lua_api_reference.lua`. Luau-inspired features such as optional typing or deeper static analysis are design goals to evaluate, not claims of current implementation or full Luau compatibility.
 
+The long-term engine direction also includes 3D support. Developers will author their own shaders; Lumina is intended to provide the rendering infrastructure and Studio tooling around those shaders rather than requiring opaque built-in shader presets. This is a future plan, not a claim that 3D support is already implemented.
+
 See [ROADMAP.md](ROADMAP.md) for the complete phased plan, architecture, acceptance criteria, and explicit non-goals.
 
 ## Current MVP
