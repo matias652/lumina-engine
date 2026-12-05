@@ -33,12 +33,27 @@ The root README also documents `Lumina.getVersion()`, but this function must be 
 6. Keep project files portable and avoid locking them to private Studio metadata.
 7. Prioritize stability and performance on Android devices with limited memory.
 
-## Godot-inspired product and UX direction
+## Scripting language and API direction
 
-Use **Godot Editor as the primary interaction and workflow reference**, while keeping Lumina's own engine architecture, API, visual identity, and scope. This is inspiration for usability and editor organization, not a request to clone Godot or adopt its APIs.
+Use **Luau as the language-design reference** for Lumina's Lua scripting experience. The goal is a developer-friendly API with clear conventions, optional gradual typing where it provides value, helpful diagnostics, strong autocomplete, discoverable types and members, and concise game-oriented workflows. Lumina remains its own API and runtime; do not claim Luau compatibility or silently replace the current Lua/sol2 runtime. Any Luau-inspired language feature must be evaluated for compatibility, implementation cost, and Android footprint before adoption.
+
+API design principles:
+- Keep common gameplay tasks concise and readable.
+- Use consistent naming, predictable object/member access, and clear lifecycle conventions.
+- Provide optional type annotations and static analysis as tooling capabilities, without making simple scripts cumbersome.
+- Generate completion and documentation from verified engine bindings and an explicit API manifest.
+- Distinguish implemented API from proposed APIs in the editor and documentation.
+- Keep the scripting surface stable and small; add features based on real engine capabilities rather than speculative convenience wrappers.
+
+## Godot-inspired product, UX, and lightweight direction
+
+Use **Godot Editor as the primary interaction and workflow reference**, while keeping Lumina's own engine architecture, API, visual identity, and scope. Borrow its clarity and organization, not its implementation or APIs. Studio should remain lightweight: prioritize fast startup, low idle memory use, responsive editing, modular panels, and progressive disclosure of advanced tools. Avoid heavyweight editor subsystems until the engine and user workflows need them.
 
 ### Principles to borrow
 
+- A compact, responsive editor shell with fast startup and low memory overhead.
+- Modular panels and services that can be loaded or activated only when needed.
+- Progressive disclosure: keep the default workspace simple and reveal advanced tools when requested.
 - A project manager with recent projects, create/open/import actions, and project templates.
 - A dock-based workspace with a central work area and collapsible side/bottom panels.
 - A left dock for project files and, when a real scene system exists, a scene/node tree.
@@ -141,6 +156,8 @@ The current engine owns SDL initialization, window creation, and a blocking `Eng
 
 ## Phase 2 — Code editor
 
+- Design the Lua authoring experience around Luau-inspired clarity and tooling, while preserving the actual Lumina Lua runtime and API.
+- Evaluate optional gradual type annotations, type-aware completion, and static diagnostics as editor features before considering runtime-language changes.
 - Multi-tab editor with dirty-state indicators.
 - Lua syntax highlighting first; C/C++ and JSON later.
 - Line numbers, current-line highlight, indentation, bracket pairing, auto-indent, and horizontal scrolling.
@@ -238,6 +255,8 @@ Do not create a visual scene editor around a scene system that the engine does n
 
 ## Phase 8 — Performance, reliability, and accessibility
 
+- Set measurable budgets for cold start, idle memory, project load, typing latency, and runtime overhead.
+- Keep editor services modular and avoid initializing heavyweight tools until needed.
 - Profile cold start, project load, editor typing latency, runtime frame time, and memory.
 - Avoid reading/writing entire projects on the UI thread.
 - Use bounded log buffers and avoid unbounded console memory growth.
