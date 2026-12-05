@@ -4,7 +4,9 @@ This directory contains the Android Studio application shell for Lumina Engine.
 
 ## Product direction
 
-Lumina Studio is the official Android IDE for **Lumina Engine**. Its scripting API is the engine's own **Lumina** API (Lua global table `Lumina`), not Love2D. Studio must only autocomplete and document symbols verified in the engine bindings and `lua_api_reference.lua`.
+Lumina Studio is the official Android IDE for **Lumina Engine**. Its scripting API is the engine's own **Lumina** API (Lua global table `Lumina`). The scripting experience takes language-design cues from **Luau**, while preserving Lumina's actual Lua/sol2 runtime and API. The editor's workflow and interface take usability cues from **Godot Editor**, adapted for Android and designed to remain lightweight, responsive, and memory-conscious.
+
+Studio must only autocomplete and document symbols verified in the engine bindings and `lua_api_reference.lua`. Luau-inspired features such as optional typing or deeper static analysis are design goals to evaluate, not claims of current implementation or full Luau compatibility.
 
 See [ROADMAP.md](ROADMAP.md) for the complete phased plan, architecture, acceptance criteria, and explicit non-goals.
 
