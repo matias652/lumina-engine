@@ -33,6 +33,77 @@ The root README also documents `Lumina.getVersion()`, but this function must be 
 6. Keep project files portable and avoid locking them to private Studio metadata.
 7. Prioritize stability and performance on Android devices with limited memory.
 
+## Godot-inspired product and UX direction
+
+Use **Godot Editor as the primary interaction and workflow reference**, while keeping Lumina's own engine architecture, API, visual identity, and scope. This is inspiration for usability and editor organization, not a request to clone Godot or adopt its APIs.
+
+### Principles to borrow
+
+- A project manager with recent projects, create/open/import actions, and project templates.
+- A dock-based workspace with a central work area and collapsible side/bottom panels.
+- A left dock for project files and, when a real scene system exists, a scene/node tree.
+- A central editor area with tabs for scripts and other supported resources.
+- A right-side Inspector that displays editable properties for the currently selected supported resource/object.
+- A bottom panel for Output, Debugger, Errors, Search, and other tools.
+- A clear top toolbar for project/run controls, runtime state, and editor navigation.
+- Context-sensitive menus, keyboard shortcuts, drag-and-drop where practical, and searchable commands.
+- A consistent workflow where selecting a file, scene, node, or resource updates the Inspector and contextual tools.
+- Integrated documentation and API discovery.
+
+### Proposed Studio workspace
+
+**Top toolbar**
+- Project name and current workspace.
+- Save and editor navigation.
+- Run, pause, stop, and restart controls once the real runtime is connected.
+- Device/preview options only when implemented.
+
+**Left dock**
+- FileSystem: project folders and assets.
+- Scene Tree: reserved for a future Lumina scene/node model. Do not simulate a scene tree using arbitrary files.
+- Search/filter and file creation actions.
+
+**Center**
+- Script editor as the first-class workspace.
+- Multiple tabs and split editing when practical.
+- Runtime preview as a switchable tab/panel after SDL3 embedding is stable.
+- Future scene editor only after the engine has an actual scene representation and serialization format.
+
+**Right dock**
+- Inspector for project settings and selected supported resources.
+- Resource details and contextual documentation.
+- Future node properties only when backed by real engine objects and properties.
+
+**Bottom panel**
+- Output/Console.
+- Errors and warnings.
+- Debugger/runtime status.
+- Search results and resource import messages.
+- Performance monitor when its measurements are reliable.
+
+### Android-first adaptation
+
+Godot's desktop layout should be adapted rather than squeezed onto a phone:
+
+- On phones, use navigable panels or drawers and a focused editor view; avoid showing every dock simultaneously.
+- On tablets and landscape screens, support a multi-panel layout with resizable/collapsible docks.
+- Keep Run/Stop and Save reachable without covering the code editor.
+- Support touch gestures and large enough hit targets, while retaining keyboard shortcuts and mouse workflows.
+- Preserve panel visibility, layout, open tabs, and selected project between sessions.
+- Let users switch quickly between Script, Files, Preview, and Output workspaces.
+- Prefer a clean default layout; expose advanced panels progressively.
+
+### Staged adoption
+
+1. **First:** project manager, file-system dock, script tabs, central editor, bottom output panel, top run toolbar.
+2. **Next:** Inspector for project settings and supported resources, command/search palette, keyboard shortcuts, asset preview.
+3. **After real runtime:** embedded game preview, debugger, runtime status, performance panel.
+4. **Only after engine support exists:** scene tree, node-based scene editing, node inspector, visual scene serialization, resource import pipeline.
+
+### Important boundary
+
+The current Lumina engine does not yet provide a complete Godot-like scene/node editor model. Do not invent a fake Scene Tree, Node Inspector, signal system, or visual scene editor in Studio. If these become desired engine features, design and implement them in Lumina Engine first, then expose them in Studio. The editor must reflect the real capabilities of the framework.
+
 ## Explicit non-goals for this stage
 
 - No APK export or game packaging.
