@@ -33,6 +33,20 @@ The root README also documents `Lumina.getVersion()`, but this function must be 
 6. Keep project files portable and avoid locking them to private Studio metadata.
 7. Prioritize stability and performance on Android devices with limited memory.
 
+## Future 3D development direction
+
+Lumina's long-term development plan includes adding **3D capabilities** to the engine and exposing them through Lumina Studio. This is a future direction, not a feature available in the current baseline.
+
+### Shader authoring philosophy
+
+- **Developers will write and own their shaders.** Lumina will not aim to hide shader programming behind a collection of mandatory built-in or preset materials.
+- The engine should provide the necessary rendering infrastructure to load, compile, validate, bind, and manage developer-authored shaders, with clear diagnostics when supported by the graphics backend.
+- Studio should eventually provide shader-file editing support, syntax assistance where practical, shader diagnostics, and a workflow for assigning shaders to supported renderable resources.
+- Keep shader language/backend details explicit and documented. Do not imply that one shader source automatically works across every graphics backend unless a real translation or compatibility layer exists.
+- Example shaders may be provided as learning material, but they must remain editable examples rather than opaque defaults that developers are forced to use.
+
+The 3D roadmap must be developed incrementally: first establish the engine's rendering architecture and resource contracts, then add 3D scene/rendering capabilities, and finally expose corresponding authoring and debugging tools in Studio. Do not add fictional 3D inspectors, material editors, or preview controls before the engine supports the underlying resources.
+
 ## Scripting language and API direction
 
 Use **Luau as the language-design reference** for Lumina's Lua scripting experience. The goal is a developer-friendly API with clear conventions, optional gradual typing where it provides value, helpful diagnostics, strong autocomplete, discoverable types and members, and concise game-oriented workflows. Lumina remains its own API and runtime; do not claim Luau compatibility or silently replace the current Lua/sol2 runtime. Any Luau-inspired language feature must be evaluated for compatibility, implementation cost, and Android footprint before adoption.
