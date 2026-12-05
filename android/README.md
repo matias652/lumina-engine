@@ -2,6 +2,12 @@
 
 This directory contains the Android Studio application shell for Lumina Engine.
 
+## Product direction
+
+Lumina Studio is the official Android IDE for **Lumina Engine**. Its scripting API is the engine's own **Lumina** API (Lua global table `Lumina`), not Love2D. Studio must only autocomplete and document symbols verified in the engine bindings and `lua_api_reference.lua`.
+
+See [ROADMAP.md](ROADMAP.md) for the complete phased plan, architecture, acceptance criteria, and explicit non-goals.
+
 ## Current MVP
 
 - Native Android project browser and workspace stored in app-private storage.
@@ -16,7 +22,7 @@ Open this `android/` directory in Android Studio, install Android SDK 35 and JDK
 
 ## Runtime integration status
 
-The current desktop engine owns SDL initialization, window creation and a blocking main loop. It cannot safely be called from a regular Android Activity yet. The next integration milestone is to port the SDL3 Android Java host/lifecycle, build the engine as an Android native shared library with the NDK, and pass the selected project's entry script into the native runtime.
+The current desktop engine owns SDL initialization, window creation and a blocking main loop. It cannot safely be called from a regular Android Activity yet. The Android port must use SDL3's Android host/lifecycle and a dedicated native bridge, without creating a competing SDL event loop. The next integration milestone is to port the SDL3 Android Java host/lifecycle, build the engine as an Android native shared library with the NDK, and pass the selected project's entry script into the native runtime.
 
 The Run action currently saves the project and reports this missing native bridge honestly. It does not pretend to launch a game.
 
